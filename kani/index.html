@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>カニの市場の相場（卸の値段）｜見積書のお姉さん</title>
+<meta name="description" content="カニの種類と月を選ぶと、東京都中央卸売市場で取引された、1キロあたりの卸の平均の値段（税込）が出ます。お店や通販の値段ではありません。年末に増える海産物の電話勧誘の動画と同じ数字です。">
+<meta name="theme-color" content="#1f2d55">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="見積書のお姉さん">
+<meta property="og:title" content="カニの市場の相場（卸の値段）｜見積書のお姉さん">
+<meta property="og:description" content="カニの種類と月を選ぶと、東京の市場の卸の平均の値段（税込・1キロあたり）が出ます。お店の値段ではありません。">
+<meta property="og:image" content="https://creative-works-plus.github.io/ie-hiyou/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@700&family=M+PLUS+Rounded+1c:wght@800&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+<script>/* JSが動くときだけ、スマホは1問ずつ・送られてきたリンクは結果から */(function (h) { h.classList.add('js'); try { if (matchMedia('(max-width: 759.98px)').matches) { h.classList.add('is-steps'); if (location.hash.indexOf('=') > 0) h.classList.add('is-result'); } } catch (e) {} })(document.documentElement);</script>
+<style>
+/* 費用計算ページだけの見た目。色は site.css の変数を使う（見積書の明朝 --f-doc だけこのページで足す）
+   並び：スマホ（760px未満）は JS が html に .is-steps を付けて1問1画面にする。付かなければ全部の問いが縦に並ぶ。
+         760〜959px は1列、960px以上は左に問い・右に結果を貼りつける。 */
+:root { --f-doc: "BIZ UDPMincho", "Hiragino Mincho ProN", "Yu Mincho", serif; --line: #06873d; }
+[hidden] { display: none !important; }
+.num { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+h1, h2, h3 { text-wrap: pretty; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+[tabindex="-1"]:focus { outline: none; }
+
+/* ── ページの見出し ── */
+.page-h { padding-top: 28px; padding-bottom: 4px; }
+.page-h .kicker { font-size: 13px; font-weight: 700; color: var(--blue); margin: 0 0 8px; line-height: 1.6; }
+.page-h h1 .q { color: var(--blue); }
+.page-h .lead { font-size: 15.5px; margin: 12px 0 0; }
+.promise { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+.promise li { font-size: 12.5px; font-weight: 700; color: var(--sub); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 2px 11px 2px 9px; line-height: 1.7; }
+.promise li::before { content: "✓"; color: var(--blue); margin-right: 5px; }
+
+/* ── 計算（問い ＋ 結果） ── */
+.calc { display: grid; gap: 32px; margin-top: 24px; align-items: start; }
+.calc > section { min-width: 0; }
+@media (min-width: 960px) {
+  .calc { grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr); gap: 32px; }
+  .res-col { position: sticky; top: 72px; max-height: calc(100vh - 84px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 2px 8px 24px; margin: -2px -8px 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent); }
+}
+.col-h { display: flex; align-items: center; gap: 10px; font: 800 15px/1.4 var(--f-disp); color: var(--sub); letter-spacing: .04em; margin: 0 0 12px; }
+.col-h .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 13px; line-height: 1; }
+
+/* 問いのカード */
+#f { display: grid; gap: 12px; counter-reset: q; }
+fieldset.q { counter-increment: q; min-width: 0; margin: 0; padding: 18px 16px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--sheet); }
+@media (min-width: 760px) { fieldset.q { padding: 20px 22px; } }
+fieldset.q > legend { float: left; width: 100%; padding: 0; margin: 0 0 12px; font: 800 18px/1.45 var(--f-disp); }
+fieldset.q > legend::before { content: "Q" counter(q); display: block; font: 700 12px/1.7 var(--f-body); letter-spacing: .12em; color: var(--blue); }
+fieldset.q > legend + * { clear: both; }
+.help { font-size: 13.5px; color: var(--sub); margin: 10px 0 0; line-height: 1.7; }
+
+/* 選択肢のカード */
+.seg { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 8px; }
+.seg label { position: relative; display: block; cursor: pointer; }
+.seg input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.opt { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 100%; min-height: 56px; padding: 10px; border: 1.5px solid var(--rule); border-radius: 12px; background: var(--sheet); line-height: 1.4; text-align: center; transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.opt b { font-size: 16.5px; }
+.opt small { font-size: 12.5px; color: var(--sub); }
+.seg label:hover .opt { border-color: color-mix(in srgb, var(--blue) 50%, var(--rule)); }
+.seg input:checked + .opt { border-color: var(--blue); background: var(--blue-soft); box-shadow: inset 0 0 0 1px var(--blue); }
+.seg input:checked + .opt b { color: var(--blue); }
+.seg input:focus-visible + .opt { outline: 3px solid var(--blue); outline-offset: 2px; }
+/* 選んだ印（右上の丸） */
+.opt::after { content: "✓"; position: absolute; top: -8px; right: -8px; width: 22px; height: 22px; border-radius: 50%; background: var(--blue); color: var(--blue-ink); font: 700 12px/22px var(--f-body); text-align: center; transform: scale(0); transition: transform .2s cubic-bezier(.3, 1.6, .6, 1); }
+.seg input:checked + .opt::after { transform: scale(1); }
+/* 説明つきの選択肢は、左に丸いラジオ */
+.seg.left .opt { align-items: flex-start; text-align: left; padding: 12px 14px 12px 46px; }
+.seg.left .opt::before { content: ""; position: absolute; left: 15px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; border: 2px solid var(--rule); background: var(--sheet); box-sizing: border-box; }
+.seg.left input:checked + .opt::before { border-color: var(--blue); background: var(--blue); box-shadow: inset 0 0 0 4px var(--sheet); }
+.seg.left .opt::after { display: none; }
+.opt .ico { display: block; width: 46px; height: 30px; color: var(--sub); margin: 0 0 6px; flex: none; overflow: visible; }
+.seg input:checked + .opt .ico { color: var(--blue); }
+.opt .t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.seg.left .opt .t { align-items: flex-start; }
+
+/* 金額まで出すカード（つまりの重さ） */
+.paint .opt { align-items: flex-start; text-align: left; padding: 12px 14px; }
+.paint .price { font: 800 20px/1.3 var(--f-disp); color: var(--ink); margin-top: 4px; }
+.paint .per { font-size: 12.5px; color: var(--sub); }
+/* 列が細いとき（スマホ・PCの2段の中）は、1枚ずつ横長に */
+@media (max-width: 520px), (min-width: 960px) {
+  .paint { --cols: 1 !important; }
+  .paint .opt { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; row-gap: 1px; }
+  .paint .opt > b { grid-area: 1 / 1; }
+  .paint .opt > small { grid-area: 2 / 1; }
+  .paint .price { grid-area: 1 / 2 / 3 / 3; margin: 0; text-align: right; }
+  .paint .per { grid-area: 3 / 1 / 4 / 3; margin-top: 2px; }
+}
+
+.reset { display: none; justify-self: start; font: 400 14.5px var(--f-body); color: var(--sub); background: none; border: 0; padding: 10px 0; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.js .reset { display: inline-block; }
+.reset:hover { color: var(--ink); }
+
+/* ── スマホの1問1画面 ── */
+.stepbar, .stepnav, .res-top { display: none; }
+.step-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px 0 2px; border: 0; background: none; color: var(--ink); font: 700 15px var(--f-body); cursor: pointer; }
+.step-back::before { content: ""; width: 9px; height: 9px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-left: 4px; }
+.step-back:disabled { visibility: hidden; }
+.is-steps .stepbar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2px 12px; margin: 0 0 18px; }
+.step-count { grid-column: 3; font: 800 15px/1 var(--f-disp); color: var(--sub); letter-spacing: .04em; }
+.step-count b { color: var(--ink); font-size: 19px; }
+.step-prog { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.step-prog i { display: block; width: 0; height: 100%; border-radius: 3px; background: var(--blue); transition: width .3s ease; }
+.is-steps .col-h.form-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.is-steps #f { gap: 0; }
+.is-steps fieldset.q { display: none; padding: 0; border: 0; border-radius: 0; background: none; }
+.is-steps fieldset.q.is-current { display: block; }
+.is-steps fieldset.q > legend { font-size: 23px; line-height: 1.4; margin-bottom: 18px; }
+.is-steps fieldset.q > legend::before { display: none; }
+.is-steps .seg.left, .is-steps .paint { grid-template-columns: minmax(0, 1fr); }
+.is-steps .seg .opt { min-height: 64px; }
+.is-steps .seg.rows-sp { grid-template-columns: minmax(0, 1fr); }
+.is-steps .rows-sp .opt { flex-direction: row; justify-content: flex-start; align-items: center; gap: 16px; padding: 12px 16px; text-align: left; }
+.is-steps .rows-sp .opt .ico { width: 58px; height: 38px; margin: 0; }
+.is-steps .rows-sp .opt .t { align-items: flex-start; }
+.is-steps .seg.left .opt { min-height: 72px; }
+.is-steps .help { font-size: 14px; margin-top: 14px; }
+.is-steps .stepnav { display: block; margin-top: 24px; }
+.is-steps .reset { display: none; }
+.btn-next { width: 100%; }
+.btn-next.is-quiet { background: var(--sheet); color: var(--ink); border-color: var(--rule); }
+.btn-next.is-quiet:hover { border-color: var(--ink); filter: none; }
+.is-steps fieldset.q.in-fwd { animation: q-in .3s cubic-bezier(.2, .7, .2, 1) both; }
+.is-steps fieldset.q.in-back { animation: q-back .3s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes q-in { from { opacity: 0; transform: translateX(22px); } }
+@keyframes q-back { from { opacity: 0; transform: translateX(-22px); } }
+.is-steps .res-col { display: none; }
+.is-steps.is-result .res-col { display: block; }
+.is-steps.is-result .form-col { display: none; }
+.is-steps .res-top { display: flex; margin: -6px 0 6px; }
+.is-steps.is-result .res-col { animation: q-up .3s ease both; }
+@keyframes q-up { from { opacity: 0; transform: translateY(12px); } }
+
+/* ── 結果 ── */
+.total { position: relative; overflow: hidden; padding: 24px 18px 22px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--sheet); box-shadow: var(--shadow); text-align: center; }
+.total::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--ink) 0 70%, var(--yellow) 70%); }
+.total .lbl { margin: 0; font-size: 14px; color: var(--sub); }
+.total .big { margin: 6px 0 0; font: 800 clamp(50px, 14.5vw, 68px)/1.1 var(--f-disp); letter-spacing: -.01em; }
+.total .big .hl { background: linear-gradient(transparent 60%, var(--marker) 60%); padding: 0 .08em; }
+.total .big small { font-size: .4em; margin-left: .1em; }
+.total .range { margin: 10px 0 0; font-size: 15px; }
+.total .range b { font-size: 18px; }
+.total .year { margin: 4px 0 0; font-size: 14px; color: var(--sub); line-height: 1.65; }
+.total .ref { margin: 12px auto 0; max-width: 30em; padding-top: 12px; border-top: 1px dashed var(--rule); font-size: 13px; color: var(--sub); line-height: 1.65; }
+.total .ref:empty { display: none; }
+
+.blk { margin-top: 16px; }
+.blk-h { font: 800 15px/1.4 var(--f-disp); margin: 0 0 10px; }
+.blk-h small { display: block; margin-top: 2px; font: 500 13px/1.6 var(--f-body); color: var(--sub); }
+.chips-wrap { display: none; }
+.js .chips-wrap { display: block; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px 0 14px; border: 1.5px solid var(--rule); border-radius: 999px; background: var(--sheet); color: var(--ink); font: 700 14px var(--f-body); cursor: pointer; }
+.chip::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid var(--sub); border-top: 1.5px solid var(--sub); transform: rotate(45deg); margin-left: 2px; }
+.chip:hover { border-color: var(--blue); color: var(--blue); }
+.from-link { margin: 8px 0 0; font-size: 13px; color: var(--sub); }
+
+/* 内訳（御見積書） */
+.doc { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--sheet); box-shadow: var(--shadow); }
+.doc > summary { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 14px 18px; cursor: pointer; list-style: none; border-radius: var(--radius); }
+.doc > summary::-webkit-details-marker { display: none; }
+.doc > summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -4px 4px 0 auto; border-right: 2px solid var(--sub); border-bottom: 2px solid var(--sub); transform: rotate(45deg); transition: transform .2s; }
+.doc[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.doc .sum-t { display: block; font: 700 18px/1.3 var(--f-doc); letter-spacing: .14em; }
+.doc .sum-s { display: block; font-size: 13px; color: var(--sub); }
+.doc-body { padding: 4px 16px 18px; border-top: 1px solid var(--rule); }
+@media (min-width: 400px) { .doc-body { padding: 4px 20px 20px; } }
+.doc-h { margin: 18px 0 4px; font: 700 22px/1.4 var(--f-doc); letter-spacing: .3em; text-align: center; }
+.spec { margin: 0 0 12px; font-size: 13px; color: var(--sub); text-align: center; line-height: 1.6; }
+.fnote { margin: 0 0 12px; padding: 10px 12px; border-radius: var(--radius-s); background: var(--blue-soft); font-size: 13.5px; line-height: 1.7; }
+.est-scroll { overflow-x: auto; }
+table.est { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+table.est th, table.est td { padding: 10px 4px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.est thead th { padding-top: 0; border-bottom: 1.5px solid var(--ink); font-size: 12px; font-weight: 700; color: var(--sub); text-align: right; }
+table.est thead th:first-child { text-align: left; }
+table.est thead .rng-h { display: block; font-weight: 400; }
+table.est td.item b { font-weight: 700; }
+table.est td.item small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--sub); }
+table.est td.amt { padding-left: 12px; text-align: right; white-space: nowrap; font-weight: 700; }
+table.est td.amt .rng { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--sub); }
+table.est tr.sum td { border-bottom: 1.5px solid var(--ink); font-weight: 700; }
+table.est tr.grand td { padding-top: 12px; border-bottom: 0; font-size: 17px; }
+table.est tr.grand td.amt { font-size: 19px; }
+table.est tr.grand td.amt .rng { font-size: 14px; }
+table.est tr.off td { color: var(--sub); }
+table.est tr.off td.amt { font-weight: 400; }
+.kw { display: inline-block; margin-left: 6px; padding: 3px 7px 2px; border: 1px solid currentColor; border-radius: 999px; font: 700 11px/1 var(--f-body); color: var(--blue); text-decoration: none; vertical-align: 2px; }
+.kw:hover { background: var(--blue-soft); }
+.doc .foot { margin: 12px 0 0; font-size: 13.5px; color: var(--sub); line-height: 1.7; }
+
+/* 手元の見積書と比べる */
+.card-s { padding: 18px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--sheet); }
+.card-s h3 { font-size: 18px; margin: 0 0 4px; }
+.card-s .hint { margin: 0 0 12px; font-size: 13.5px; color: var(--sub); line-height: 1.7; }
+.cmp .row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; }
+.cmp label { font-size: 14px; font-weight: 700; }
+.cmp .in { display: inline-flex; align-items: center; gap: 8px; }
+.cmp input { width: 6.2em; font: 800 24px var(--f-disp); padding: 6px 12px; border: 2px solid var(--blue); border-radius: 12px; background: var(--sheet); color: var(--ink); text-align: right; }
+.cmp .in span { font-weight: 700; }
+.ruler { position: relative; height: 64px; margin: 18px 6px 4px; }
+.ruler.has-mine { height: 92px; }
+.ruler .track { position: absolute; left: 0; right: 0; top: 30px; height: 6px; border-radius: 3px; background: var(--rule); }
+.ruler .band { position: absolute; top: 28px; height: 10px; border: 2px solid var(--blue); border-radius: 5px; background: var(--blue-soft); }
+.ruler .tick { position: absolute; top: 44px; transform: translateX(-50%); font-size: 13px; color: var(--sub); white-space: nowrap; }
+.ruler .pin { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.ruler .pin i { display: block; width: 3px; height: 16px; margin-top: 2px; background: currentColor; }
+.ruler .pin.std { color: var(--blue); }
+.ruler .pin.mine { top: 26px; flex-direction: column-reverse; color: var(--red-ink); }
+.ruler .pin.mine i { height: 40px; margin: 0 0 2px; }
+.verdict { margin: 12px 0 0; font-size: 15px; line-height: 1.75; }
+.verdict:empty { display: none; }
+.verdict .v-pill { display: table; margin: 0 0 8px; padding: 3px 14px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font: 800 16px/1.6 var(--f-disp); }
+.verdict.out .v-pill { background: var(--marker); color: var(--ink); }
+.verdict .v-next { display: block; margin-top: 8px; }
+.verdict .v-open { display: inline-flex; align-items: center; min-height: 40px; margin-top: 6px; padding: 0 16px; border: 1.5px solid var(--blue); border-radius: 999px; background: var(--sheet); color: var(--blue); font: 700 14px var(--f-body); cursor: pointer; }
+.verdict .v-open:hover { background: var(--blue-soft); }
+.verdict small { display: block; margin-top: 8px; font-size: 13px; color: var(--sub); line-height: 1.65; }
+
+/* 家族に送る */
+.share-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.share-btns .btn { min-height: 50px; padding: 0 12px; font-size: 15px; }
+.btn-line { grid-column: 1 / -1; background: var(--line); color: #fff; }
+.btn-line:hover { filter: brightness(1.08); }
+.btn-line svg { width: 24px; height: 24px; flex: none; }
+.share-btns:has(#sh-native[hidden]) #sh-copy { grid-column: 1 / -1; }
+@media (max-width: 439.98px) { .share-btns { grid-template-columns: minmax(0, 1fr); } }
+.sh-url { display: inline-block; margin-top: 4px; font-size: 13px; overflow-wrap: anywhere; }
+.share .hint.foot { margin: 10px 0 0; }
+.sh-status { margin: 10px 0 0; font-size: 13.5px; color: var(--sub); }
+.sh-status:empty { display: none; }
+.next-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 18px 0 0; font-size: 14px; }
+.next-links a { font-weight: 700; }
+.next-links a::after { content: " →"; }
+.next-links a.warn { color: var(--red-ink); }
+
+/* ── 下に出る「いまの条件の相場」の帯 ── */
+.dock { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 16px calc(9px + env(safe-area-inset-bottom, 0px)); background: var(--navy); color: var(--on-navy); border-top: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 -10px 28px rgba(20, 33, 61, .16); transition: transform .25s ease; }
+.js .dock { display: flex; }
+.dock.away { transform: translateY(115%); }
+.is-result .dock { display: none !important; }
+.dock-in { min-width: 0; flex: 1; }
+.dock .d1 { margin: 0; font-size: 12px; line-height: 1.4; color: color-mix(in srgb, var(--on-navy) 78%, transparent); }
+.dock .d2 { margin: 0; font: 800 25px/1.2 var(--f-disp); }
+.dock .d2 small { font-size: 13px; }
+.dock .d2 .d-sub { display: inline-block; font: 400 12px var(--f-body); color: color-mix(in srgb, var(--on-navy) 78%, transparent); margin-left: 8px; }
+.dock .d3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 2px; }
+.dock .d3 > span { display: flex; flex-direction: column; min-width: 0; }
+.dock .d3 b { font: 800 18px/1.2 var(--f-disp); white-space: nowrap; }
+.dock .d3 i { font-style: normal; }
+.dock .d3 small { font: 400 11px/1.4 var(--f-body); white-space: nowrap; color: color-mix(in srgb, var(--on-navy) 78%, transparent); }
+.dock-go { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--yellow); color: #14213d; font: 700 14px var(--f-body); cursor: pointer; }
+@media (max-width: 959.98px) { .js body { padding-bottom: 76px; } .js.is-result body { padding-bottom: 0; } }
+@media (min-width: 960px) { .js .dock { display: none; } }
+
+/* ── 読みもの ── */
+.read { max-width: 760px; margin-top: 72px; display: grid; gap: 52px; }
+.read > section { min-width: 0; }
+.read h2 { font-size: clamp(22px, 5.4vw, 28px); margin-bottom: 14px; }
+.read p { margin: 0 0 12px; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: c; }
+.checks li { counter-increment: c; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 10px; }
+.checks li::before { content: counter(c); grid-row: span 2; width: 30px; height: 30px; margin-top: 2px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-weight: 700; font-size: 15px; line-height: 1; }
+.checks b { font-size: 17px; }
+.checks span { color: var(--sub); font-size: 15px; }
+.ask { margin: 18px 0 0; padding: 16px 18px; border-left: 4px solid var(--blue); border-radius: 0 var(--radius-s) var(--radius-s) 0; background: var(--sheet); display: grid; gap: 8px; }
+.ask p { margin: 0; font-weight: 700; }
+.ask .h { font-weight: 400; color: var(--sub); font-size: 14px; }
+.read .warn-box { padding: 0; overflow: hidden; border: 2px solid var(--red); border-radius: var(--radius); background: var(--sheet); }
+.read .warn-box .head { padding: 10px 16px; background: var(--red-ink); color: var(--sheet); font-weight: 700; font-size: 16px; }
+.read .warn-box .body { padding: 16px; display: grid; gap: 16px; }
+.case { display: grid; gap: 4px; }
+.case q { font-weight: 700; font-size: 17px; quotes: "「" "」"; }
+.case p { margin: 0; color: var(--sub); font-size: 15px; }
+.case p b { color: var(--red-ink); }
+.todo { background: var(--red-soft); border-radius: var(--radius-s); padding: 14px 16px; display: grid; gap: 8px; }
+.todo p { margin: 0; font-size: 15px; }
+.read .tel { font-family: var(--f-disp); font-weight: 800; font-size: 20px; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--ink); }
+.method { font-size: 15px; }
+.method dl { margin: 0; display: grid; gap: 10px; }
+.method dt { font-weight: 700; }
+.method dd { margin: 0; color: var(--sub); }
+ol.src { margin: 0; padding-left: 1.2em; font-size: 14px; color: var(--sub); display: grid; gap: 6px; }
+ol.src a { overflow-wrap: anywhere; }
+.src-scroll { overflow-x: auto; }
+.src-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; margin: 8px 0 0; }
+.src-table th, .src-table td { text-align: left; padding: 7px 6px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.src-table th { font-size: 12.5px; color: var(--sub); border-bottom: 1.5px solid var(--ink); }
+.src-table td.n { white-space: nowrap; }
+.src-table td:first-child { min-width: 7.5em; }
+.src-table td:last-child { min-width: 10em; }
+.kind { display: grid; gap: 12px; }
+.kind > div { border-left: 4px solid var(--rule); padding: 2px 0 2px 14px; }
+.kind b { display: block; }
+.kind span { color: var(--sub); font-size: 15px; }
+.kind .w { border-left-color: var(--red); }
+.page-note { max-width: 760px; margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--sub); }
+.page-note p { margin: 0 0 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* 動き（横すべり・はねる）は止める。うすく出るだけは残す */
+  .is-steps fieldset.q.in-fwd, .is-steps fieldset.q.in-back, .is-steps.is-result .res-col { animation: q-fade .16s linear both; }
+  @keyframes q-fade { from { opacity: 0; } }
+  .opt, .opt::after, .step-prog i, .dock, .doc > summary::after { transition: none; }
+}
+@media print { .dock, .stepbar, .stepnav, .share, .reset { display: none !important; } }
+
+/* ── 10〜12で足した部品（チェックの選択肢・数を入れる欄・2列の金額） ── */
+.checks-q { display: grid; gap: 8px; }
+.ck { position: relative; display: block; border: 1.5px solid var(--rule); border-radius: 12px; background: var(--sheet); transition: border-color .15s, background-color .15s; }
+.ck:has(> label input:checked) { border-color: var(--blue); background: var(--blue-soft); }
+.ck > label { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px 12px; align-items: start; padding: 13px 14px; cursor: pointer; line-height: 1.5; }
+.ck > label input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--blue); cursor: pointer; }
+.ck > label b { font-size: 16px; }
+.ck > label small { grid-column: 2; font-size: 12.5px; color: var(--sub); }
+.ck .more { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 0 14px 13px 50px; font-size: 14px; }
+.ck:not(:has(> label input:checked)) .more { display: none; }
+.field { display: inline-flex; align-items: center; gap: 6px; }
+.field input, .field select { font: 700 18px var(--f-body); padding: 6px 10px; border: 2px solid var(--rule); border-radius: 10px; background: var(--sheet); color: var(--ink); }
+.field input { width: 6.5em; text-align: right; }
+.field input.sm { width: 4.6em; }
+.field input:focus, .field select:focus { border-color: var(--blue); }
+.dims { display: grid; gap: 10px; margin-top: 12px; padding: 14px; border-radius: 12px; background: var(--tint); }
+.dims .field { justify-content: space-between; font-size: 14.5px; }
+.dims .note { margin: 0; font-size: 12.5px; color: var(--sub); line-height: 1.6; }
+/* 数を選ぶ行（品物） */
+.items { display: grid; gap: 6px; }
+.items .grp { margin: 10px 0 2px; font: 700 13px var(--f-body); color: var(--sub); letter-spacing: .04em; }
+.items .grp:first-child { margin-top: 0; }
+.it { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; padding: 8px 10px 8px 14px; border: 1.5px solid var(--rule); border-radius: 12px; background: var(--sheet); }
+.it.on { border-color: var(--blue); background: var(--blue-soft); }
+.it .nm { line-height: 1.45; }
+.it .nm b { font-size: 15.5px; }
+.it .nm small { display: block; font-size: 12px; color: var(--sub); }
+.stp { display: inline-flex; align-items: center; gap: 4px; }
+.stp button { width: 40px; height: 40px; border: 1.5px solid var(--rule); border-radius: 50%; background: var(--sheet); color: var(--ink); font: 700 20px/1 var(--f-body); cursor: pointer; }
+.stp button:hover { border-color: var(--blue); color: var(--blue); }
+.stp input { width: 2.6em; text-align: center; font: 800 18px var(--f-disp); border: 0; background: none; color: var(--ink); -moz-appearance: textfield; }
+.stp input::-webkit-outer-spin-button, .stp input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.items-sum { margin: 10px 0 0; font-size: 14px; font-weight: 700; }
+/* 2列の金額（見積書の金額／借りた人の分・業者／区） */
+table.est.two td.amt { width: 6.6em; }
+table.est.two thead th { vertical-align: bottom; }
+table.est.two td.amt.mine { color: var(--blue); }
+table.est.two tr.off td.amt.mine { color: var(--sub); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; text-align: left; }
+.pair > div { padding: 10px 12px; border-radius: var(--radius-s); background: var(--tint); }
+.pair .k { display: block; font-size: 12.5px; color: var(--sub); line-height: 1.5; }
+.pair .v { display: block; font: 800 22px/1.3 var(--f-disp); }
+.pair .v small { font-size: 12px; }
+.first-box { margin: 0 0 12px; padding: 12px 14px; border-left: 4px solid var(--red); border-radius: 0 var(--radius-s) var(--radius-s) 0; background: var(--red-soft); font-size: 14.5px; line-height: 1.7; }
+.first-box b { color: var(--red-ink); }
+.info-box { margin: 12px 0 0; padding: 12px 14px; border-left: 4px solid var(--blue); border-radius: 0 var(--radius-s) var(--radius-s) 0; background: var(--blue-soft); font-size: 14px; line-height: 1.7; }
+.info-box p { margin: 0; }
+.info-box p + p { margin-top: 6px; }
+.info-box b { color: var(--blue); }
+/* ── 23〜で足した部品 ── */
+.pair:empty { display: none; }
+.first-box { margin: 14px 0 0; padding: 12px 14px; border-left: 4px solid var(--red); border-radius: 0 var(--radius-s) var(--radius-s) 0; background: var(--red-soft); font-size: 14.5px; line-height: 1.7; }
+.first-box b { color: var(--red-ink); }
+/* ── カニのページで足した部品 ── */
+.total .big .per-kg { font-size: .34em; margin: 0 .25em 0 0; }
+.seg .wide { grid-column: 1 / -1; }
+.seg label.off { cursor: not-allowed; }
+.seg label.off .opt { opacity: .38; }
+.seg input:disabled { cursor: not-allowed; }
+#rows tr.sel td { background: var(--blue-soft); }
+#rows tr.sel b { color: var(--blue); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-h">
+  <div class="wrap site-h__in">
+    <a class="logo" href="../"><img src="../img/face.webp" alt="" width="36" height="36">見積書のお姉さん</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-btn__bars" aria-hidden="true"></span>メニュー</button>
+    <nav id="site-nav" class="site-nav" aria-label="サイトの中">
+      <a href="../#keisan">計算する</a>
+      <a href="../douga/">動画</a>
+      <a href="../teguchi/">手口の記録</a>
+      <a href="../kotoba/">言葉の辞典</a>
+      <a class="nav-warn" href="../houmon/">業者が来たら</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" data-gate="63" data-soon>
+  <div class="wrap soon-note">
+    <p class="crumb"><a href="../">トップ</a> ／ カニの市場の相場（卸の値段）</p>
+    <h1>この計算は、動画の公開と同時に使えるようになります</h1>
+    <p>第62回「カニの電話勧誘」の動画を公開したら、ここでカニの種類と月を選んで、東京の市場の卸の値段を見られるようになります。</p>
+    <p><a class="btn btn-primary" href="../#keisan">いま使える計算を見る</a></p>
+  </div><!-- /soon-note -->
+  <div class="wrap page-h">
+    <p class="crumb"><a href="../">トップ</a> ／ カニの市場の相場（卸の値段）</p>
+    <p class="kicker"><span class="nw">YouTube「カニの電話勧誘」と</span><span class="nw">同じ単価表で出します</span></p>
+    <h1><span class="nw">年末のカニ、</span><span class="nw q">市場の卸ではいくら？</span></h1>
+    <p class="lead">カニの種類と月を選ぶと、東京都中央卸売市場で取引された、1キロあたりの平均の値段（税込）が出ます。これは市場の<b>卸の値段</b>で、お店や通販で私たちが買う値段ではありません。送料も、代引きの手数料も、お店の利益も入っていません。数字はすべて公開されている統計から取り、出典をページの下にまとめました。</p>
+    <ul class="promise">
+      <li>海産物のお店ではない立場で作っています</li>
+      <li>入力した内容は、どこにも送られません</li>
+      <li>市場の卸の平均・税込・1キロあたり</li>
+    </ul>
+  </div>
+
+  <div class="wrap">
+  <div class="calc">
+    <section class="form-col" aria-labelledby="h-form">
+      <h2 class="col-h form-h" id="h-form"><span class="n">1</span>カニと月を選ぶ</h2>
+      <div class="stepbar" id="stepbar">
+        <button type="button" class="step-back" id="step-back">もどる</button>
+        <p class="step-count num" id="step-count"><b>1</b> / 2</p>
+        <div class="step-prog" aria-hidden="true"><i id="step-fill"></i></div>
+      </div>
+      <form id="f" autocomplete="off">
+        <fieldset class="q is-current" data-step="shurui" data-kind="radio" tabindex="-1">
+          <legend>カニの種類</legend>
+          <div class="seg left" style="--cols:2">
+            <label><input type="radio" name="shurui" value="kegani" checked><span class="opt"><span class="t"><b>毛ガニ（鮮魚）</b><small>動画と同じ。市場の分け方で「鮮魚」の毛ガニ</small></span></span></label>
+            <label><input type="radio" name="shurui" value="reikegani"><span class="opt"><span class="t"><b>毛ガニ（冷凍・ゆで）</b><small>市場の分け方で「冷煮毛かに」</small></span></span></label>
+            <label><input type="radio" name="shurui" value="zuwai"><span class="opt"><span class="t"><b>ずわいガニ（鮮魚）</b></span></span></label>
+            <label><input type="radio" name="shurui" value="reizuwai"><span class="opt"><span class="t"><b>ずわいガニ（冷凍・ゆで）</b><small>市場の分け方で「冷煮ずわいかに」</small></span></span></label>
+            <label><input type="radio" name="shurui" value="reitarabanama"><span class="opt"><span class="t"><b>たらばガニ（冷凍・生）</b><small>市場の分け方で「冷生たらばかに」</small></span></span></label>
+            <label><input type="radio" name="shurui" value="reitaraba"><span class="opt"><span class="t"><b>たらばガニ（冷凍・ゆで）</b><small>市場の分け方で「冷煮たらばかに」</small></span></span></label>
+          </div>
+          <p class="help">「鮮魚」の毛ガニは、生きているもの・生のもの・浜でゆでたものの区別が、統計に書かれていません。</p>
+        </fieldset>
+
+        <fieldset class="q" data-step="tsuki" data-kind="radio" tabindex="-1">
+          <legend>月（2025年）</legend>
+          <div class="seg" style="--cols:4" id="tsuki-opts">
+            <label><input type="radio" name="tsuki" value="m1"><span class="opt"><b>1月</b></span></label>
+            <label><input type="radio" name="tsuki" value="m2"><span class="opt"><b>2月</b></span></label>
+            <label><input type="radio" name="tsuki" value="m3"><span class="opt"><b>3月</b></span></label>
+            <label><input type="radio" name="tsuki" value="m4"><span class="opt"><b>4月</b></span></label>
+            <label><input type="radio" name="tsuki" value="m5"><span class="opt"><b>5月</b></span></label>
+            <label><input type="radio" name="tsuki" value="m6"><span class="opt"><b>6月</b></span></label>
+            <label><input type="radio" name="tsuki" value="m7"><span class="opt"><b>7月</b></span></label>
+            <label><input type="radio" name="tsuki" value="m8"><span class="opt"><b>8月</b></span></label>
+            <label><input type="radio" name="tsuki" value="m9"><span class="opt"><b>9月</b></span></label>
+            <label><input type="radio" name="tsuki" value="m10"><span class="opt"><b>10月</b></span></label>
+            <label><input type="radio" name="tsuki" value="m11"><span class="opt"><b>11月</b></span></label>
+            <label><input type="radio" name="tsuki" value="m12" checked><span class="opt"><b>12月</b><small>動画と同じ</small></span></label>
+            <label class="wide"><input type="radio" name="tsuki" value="nen"><span class="opt"><b>1年の平均</b></span></label>
+          </div>
+          <p class="help" id="tsuki-help">毛ガニは、2025年の12か月すべての数字があります。</p>
+        </fieldset>
+
+        <div class="stepnav"><button type="button" class="btn btn-primary btn-next" id="step-next">このまま次へ</button></div>
+        <button type="button" class="reset" id="btn-reset">動画と同じ条件にもどす</button>
+      </form>
+    </section>
+
+    <section class="res-col" id="result" aria-labelledby="h-result">
+      <div class="res-top"><button type="button" class="step-back" id="res-back">もどる</button></div>
+      <h2 class="col-h" id="h-result" tabindex="-1"><span class="n">2</span>市場の卸の値段</h2>
+      <div class="total" aria-live="polite">
+        <p class="lbl" id="t-lbl">東京の市場の、卸の平均（税込・1キロあたり）</p>
+        <p class="big num"><small class="per-kg">1キロ</small><span class="hl" id="t-std">1万370</span><small>円</small></p>
+        <p class="range" id="t-range"></p>
+        <div class="pair num" id="t-pair"></div>
+        <p class="ref" id="t-ref"></p>
+      </div>
+      <p class="first-box"><b>お店や通販で買う値段ではありません。</b>市場で卸売業者が売った値段の平均です。送料・代引きの手数料・お店の利益は入っていません。電話で言われた金額とは、重さ・何杯か・送料が分からないと比べられません。</p>
+
+      <div class="blk chips-wrap">
+        <h3 class="blk-h">この条件で出しました</h3>
+        <div class="chips" id="chips"></div>
+        <p class="from-link" id="from-link" hidden>送られてきたリンクの条件で出しています。</p>
+        <p class="from-link">押すと、その問いにもどって直せます。</p>
+      </div>
+
+      <details class="doc blk" id="doc" open>
+        <summary><span><span class="sum-t">月ごとの表</span><span class="sum-s">選んだカニの、市場の卸の平均（1キロあたり・税込）</span></span></summary>
+        <div class="doc-body">
+          <p class="spec num" id="spec"></p>
+          <div class="est-scroll">
+            <table class="est num">
+              <thead><tr><th scope="col">月</th><th scope="col">1キロあたり（円）</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p class="foot">東京都中央卸売市場「品目別・月別平均価格」（水産・2025年と2024年）。豊洲・足立・大田の3つの市場の合計で、取扱金額と平均単価には消費税が含まれています。表に無い月は、動画の単価表に数字を載せていない月です。</p>
+        </div>
+      </details>
+
+      <div class="ask blk">
+        <p class="h">市場の値段と比べるには、何キロで、全部でいくらかが分からないといけません。電話で聞く3つの質問：</p>
+        <p>「会社の名前と、住所と、電話番号を教えてください」</p>
+        <p>「何キロで、冷凍ですか。送料も入れて、全部でいくらですか」</p>
+        <p>「これは、何回分の注文ですか」</p>
+      </div>
+
+      <section class="card-s share blk" id="share" aria-labelledby="h-share" hidden>
+        <h3 id="h-share">家族に送る</h3>
+        <p class="hint">いま選んでいる条件のまま、同じ表が開くリンクを送れます。年末の電話の話を、家族でしておくきっかけに。</p>
+        <div class="share-btns">
+          <a class="btn btn-line" id="sh-line" href="https://line.me/R/share" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8Z"/></svg>LINEで送る</a>
+          <button type="button" class="btn btn-ghost" id="sh-copy">リンクをコピー</button>
+          <button type="button" class="btn btn-ghost" id="sh-native" hidden>ほかのアプリで送る</button>
+        </div>
+        <p class="sh-status" id="sh-status" role="status"></p>
+        <p class="hint foot">送るのは、選んだ条件だけです。</p>
+      </section>
+
+      <p class="next-links"><a href="../douga/63/">動画の文字版を読む</a><a href="../teguchi/#ep63">手口の記録</a></p>
+    </section>
+  </div>
+
+<div class="read">
+<section aria-labelledby="h-check">
+    <h2 id="h-check"><span class="nw">カニの電話がかかってきたら、</span><span class="nw">見る3つ</span></h2>
+    <p>国民生活センター・消費者庁・川崎市の資料からです。</p>
+    <ol class="checks">
+      <li><b>何キロで、全部でいくらか</b><span>「セール」「キャンペーン」「半額」と言われても、何と比べて安いのかは分かりません。重さと、送料を入れた総額を聞きます。</span></li>
+      <li><b>何回分の注文か</b><span>「2回目の商品を届ける」と言われても、契約のときにそういう説明を受けていない場合も考えられる、と国民生活センターは書いています。</span></li>
+      <li><b>届いた紙に、事業者の住所と電話番号があるか</b><span>電話で勧誘して売ったとき、事業者は、決まったことを書いた書面を渡すことになっています（特定商取引法）。</span></li>
+    </ol>
+    <div class="ask">
+      <p class="h">要らないときは</p>
+      <p>「契約しません」と伝えて、電話を切る。</p>
+      <p>頼んでいない代引きの荷物は、受け取らない。代金を払わない。</p>
+      <p>誰が注文したのか分からない荷物は受け取らない、など、家族でルールを決めておく（川崎市）。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-warn">
+    <h2 id="h-warn"><span class="nw">海産物の電話勧誘で、</span><span class="nw">実際にあった相談</span></h2>
+    <div class="warn-box">
+      <div class="head">国民生活センター・川崎市の公表資料より</div>
+      <div class="body">
+        <div class="case">
+          <q>2回目まで買ってもらわないと困る</q>
+          <p>観光地の市場のキャンペーンだという電話で、応援のつもりで毛ガニを買い、代引きで<b>約2万円</b>を払った60歳代の男性。数日後、同じ事業者から「2回目の商品を届けます」と電話がありました。そのあとどうなったかは、書かれていません。</p>
+        </div>
+        <div class="case">
+          <q>承諾したのになぜキャンセルするのか</q>
+          <p>年末セールの電話でカニなどを買い、<b>約2万円</b>を払った70歳代の女性。「送らないでほしい」と留守番電話に録音しても、また代引きで届き、配達の人に持ち帰ってもらうと、怒鳴るような声で「損害賠償を請求する」と電話がありました。</p>
+        </div>
+        <div class="case">
+          <q>今なら産地直送で2万円のカニが半額の1万円！</q>
+          <p>川崎市の資料です。高齢のお母さんはきっぱり断ったのに、後日、代引きで海産物が届きました。お母さんが買ったのだと思ったお父さんが、<b>1万円</b>を払って受け取りました。</p>
+        </div>
+        <div class="todo">
+          <p><b>電話で買ってしまっても、法律で決められた書面を受け取った日から数えて8日以内なら、紙かメールでクーリング・オフができます（国民生活センター・消費者庁）。</b></p>
+          <p>注文していないのに一方的に送られてきた商品は、代金を払う必要はありません。2021年7月6日からは、すぐに処分してよいことになりました（消費者庁）。間違えて払ってしまっても、返してほしいと求めることができます。ただ、事業者と連絡が取れなくなって、取り戻すのが難しいこともあります（国民生活センター）。</p>
+          <p>困ったときは <span class="nw"><a href="../kotoba/#hotline">消費者ホットライン</a> <a class="tel" href="tel:188">188</a>（いやや）</span>。相手の話がおかしいと思ったら、警察相談専用電話 <span class="nw"><a class="tel" href="tel:#9110">#9110</a></span> にも。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-kawaru">
+    <h2 id="h-kawaru"><span class="nw">市場の値段を見るときの、</span><span class="nw">4つの注意</span></h2>
+    <div class="kind">
+      <div><b>卸の値段で、買う値段ではない</b><span>市場の卸売業者が売った値段の平均です。お店や通販の値段には、送料・代引きの手数料・お店の利益などが乗ります。小売りの毛ガニの値段の、公的な統計は見つかりませんでした。</span></div>
+      <div><b>1キロあたりの値段</b><span>1杯の重さは統計に無いので、このページでは「1杯いくら」は出しません。電話で言われた金額を、何キロ分かに直すこともしません。</span></div>
+      <div><b>鮮魚と冷凍で、動き方が違う</b><span>鮮魚の毛ガニは、2025年の12月が1キロ1万370円で、1年の平均（6,316円）より高い月でした。冷凍のゆでた毛ガニの12月は7,977円で、1年の平均（7,795円）とほとんど変わりません。</span></div>
+      <div class="w"><b>年によって変わる</b><span>鮮魚の毛ガニの12月は、2024年が1キロ1万1,472円、2025年が1万370円でした。</span></div>
+    </div>
+  </section>
+
+  <section class="method" aria-labelledby="h-method">
+    <h2 id="h-method"><span class="nw">数字の出し方と</span><span class="nw">出典</span></h2>
+    <dl id="method"></dl>
+    <h3 style="font-size:16px;margin:22px 0 8px">出典（2026年12月4日に確認）</h3>
+    <ol class="src">
+      <li>市場の相場：<a href="https://www.shijou.metro.tokyo.lg.jp/torihiki/annual" rel="noopener" target="_blank">東京都中央卸売市場 市場統計情報（年次統計資料）</a>／<a href="https://www.shijou.metro.tokyo.lg.jp/documents/d/shijou/s-2025-6-subcat-mo-avgprc" rel="noopener" target="_blank">水産 2025年 品目別・月別平均価格（PDF）</a>／<a href="https://www.shijou.metro.tokyo.lg.jp/documents/d/shijou/s-2024-6-subcat-mo-avgprc" rel="noopener" target="_blank">水産 2024年 品目別・月別平均価格（PDF）</a>／<a href="https://www.shijou.metro.tokyo.lg.jp/documents/d/shijou/-_20251020" rel="noopener" target="_blank">市場統計情報(月報・年報)のご案内（税込の説明）</a></li>
+      <li>相談事例・身を守る方法：<a href="https://www.kokusen.go.jp/news/data/n-20261028_1.html" rel="noopener" target="_blank">国民生活センター 海産物の購入を強引に勧める電話勧誘販売・送り付けトラブルに注意！（2026年10月28日）</a>／<a href="https://www.kokusen.go.jp/news/data/n-20241108_1.html" rel="noopener" target="_blank">国民生活センター 海産物の購入を強引に勧める電話に注意！（2024年11月8日）</a>／<a href="https://www.city.kawasaki.jp/280/cmsfiles/contents/0000114/114725/Vol.6kani.pdf" rel="noopener" target="_blank">川崎市消費者行政センター いまどき相談事例 Vol.6</a></li>
+      <li>法律：<a href="https://www.no-trouble.caa.go.jp/what/telemarketing/" rel="noopener" target="_blank">消費者庁 特定商取引法ガイド 電話勧誘販売</a>／<a href="https://www.caa.go.jp/notice/entry/024752/" rel="noopener" target="_blank">消費者庁 一方的に送り付けられた商品に関するチラシ等の公表について</a>／<a href="https://laws.e-gov.go.jp/law/351AC0000000057" rel="noopener" target="_blank">e-Gov 特定商取引に関する法律</a></li>
+      <li>動画で使った数字・事例・写真の出典は、<a href="../credits/63/">出典のページ</a>にもまとめています。</li>
+    </ol>
+  </section>
+</div>
+
+  <div class="page-note">
+  <p>このページは、海産物のお店ではない立場で、YouTubeの動画のために作っています。</p>
+  <p>金額は、東京都中央卸売市場の統計にある、卸の平均の値段です。お店や通販で、この値段で買えるという意味ではありません。法律の話は一般の説明で、自分の場合にどうなるかは、契約と事情で変わります。</p>
+  </div>
+  </div>
+</main>
+
+<div class="dock" id="dock">
+  <div class="dock-in">
+    <p class="d1">市場の卸の平均（税込・1キロあたり）</p>
+    <p class="d2 num"><span id="d-std">1万370</span><small>円</small><span class="d-sub" id="d-rng"></span></p>
+  </div>
+  <button type="button" class="dock-go" id="dock-go">結果へ</button>
+</div>
+
+<footer class="site-f">
+  <div class="wrap">
+    <a class="logo" href="../"><img src="../img/face.webp" alt="" width="36" height="36">見積書のお姉さん</a>
+    <p class="site-f__about">家の修理・賃貸・副業や投資の詐欺の請求など、暮らしのお金の見積書や請求書を、公開されている資料から1行ずつ読み解くYouTubeチャンネルです。工事を請け負う業者ではありません。</p>
+    <div class="sns">
+      <a href="https://www.youtube.com/@mitsumori_onee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff0033" d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81z"/><path fill="#fff" d="M9.55 15.57V8.43L15.82 12z"/></svg>YouTube</a>
+      <a href="https://www.instagram.com/mitsumori_onee/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+      <a href="https://www.tiktok.com/@mitsumori_onee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a>
+      <a href="https://x.com/mitsumori_onee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X</a>
+    </div>
+    <nav class="site-f__nav" aria-label="サイトの案内">
+      <a href="../#keisan">計算する</a>
+      <a href="../douga/">動画</a>
+      <a href="../teguchi/">手口の記録</a>
+      <a href="../kotoba/">言葉の辞典</a>
+      <a href="../houmon/">業者が来たら</a>
+      <a href="../about/">このサイトについて</a>
+      <a href="../privacy/">プライバシーポリシー</a>
+      <a href="../contact/">お問い合わせ</a>
+    </nav>
+    <p class="site-f__fine">金額はすべて、公開されている資料の単価から計算した目安です。実際の金額は家ごとに変わります。</p>
+    <p class="site-f__fine">© 2026 見積書のお姉さん</p>
+  </div>
+</footer>
+<script>
+/* 問いの表：step＝name、key＝送るリンクの記号、opts＝{ 値: [記号, チップの言葉] } */
+const QS = [
+  {"step": "shurui", "key": "k", "kind": "radio", "def": "kegani", "opts": {"kegani": ["ke", "毛ガニ（鮮魚）"], "reikegani": ["rk", "毛ガニ（冷凍・ゆで）"], "zuwai": ["zu", "ずわいガニ（鮮魚）"], "reizuwai": ["rz", "ずわいガニ（冷凍・ゆで）"], "reitarabanama": ["tn", "たらばガニ（冷凍・生）"], "reitaraba": ["ty", "たらばガニ（冷凍・ゆで）"]}},
+  {"step": "tsuki", "key": "m", "kind": "radio", "def": "m12", "opts": {"m1": ["1", "1月"], "m2": ["2", "2月"], "m3": ["3", "3月"], "m4": ["4", "4月"], "m5": ["5", "5月"], "m6": ["6", "6月"], "m7": ["7", "7月"], "m8": ["8", "8月"], "m9": ["9", "9月"], "m10": ["10", "10月"], "m11": ["11", "11月"], "m12": ["12", "12月"], "nen": ["y", "1年の平均"]}}
+];
+const RADIOS = QS.filter(q => q.kind === 'radio').map(q => [q.key, q.step, Object.fromEntries(Object.entries(q.opts).map(([v, [c]]) => [c, v]))]);
+const LBL = Object.fromEntries(QS.filter(q => q.opts).map(q => [q.step, Object.fromEntries(Object.entries(q.opts).map(([v, [, l]]) => [v, l]))]));
+
+/* ============================================================
+   数字はすべて 63_カニの電話勧誘/単価表.md の 2-5 から取る。ここだけ直して、単価表と食い違わせない。
+   東京都中央卸売市場「品目別・月別平均価格」（水産）。豊洲・足立・大田の合計。kg当り円・税込（消費税を含む）。卸の値段で、小売りではない。
+   m＝2025年の月ごと（単価表に載せた月だけ）、y2025＝2025年の年間、y2024＝2024年の年間、d2024＝2024年の12月、low＝2025年でいちばん安い月
+   既定（毛ガニ・鮮魚・12月）＝1キロ 10,370円（単価表 2-5 と同じ）
+   ============================================================ */
+const P = {
+  kegani:        { ichiba: '毛かに',         y2025: 6316, y2024: 8084, d2024: 11472, low: 4,
+                   m: { 1: 10293, 2: 7130, 3: 4981, 4: 4799, 5: 5366, 6: 5235, 7: 5880, 8: 6211, 9: 5411, 10: 8814, 11: 8327, 12: 10370 } },
+  reikegani:     { ichiba: '冷煮毛かに',     y2025: 7795, y2024: 8864, d2024: 9719, low: 9,
+                   m: { 1: 9400, 2: 8241, 3: 8468, 4: 8159, 5: 8510, 6: 8612, 7: 9422, 8: 8252, 9: 5115, 10: 8468, 11: 5803, 12: 7977 } },
+  zuwai:         { ichiba: 'ずわいかに',     y2025: 2909, y2024: 2050, d2024: 3838, low: 4, m: { 4: 1504, 12: 3698 } },
+  reizuwai:      { ichiba: '冷煮ずわいかに', y2025: 4160, y2024: 3561, d2024: 4221, low: 3, m: { 3: 2971, 12: 4368 } },
+  reitarabanama: { ichiba: '冷生たらばかに', y2025: 6723, y2024: 6139, d2024: 7375, low: 3, m: { 3: 5573, 12: 7375 } },
+  reitaraba:     { ichiba: '冷煮たらばかに', y2025: 6573, y2024: 5706, d2024: 6114, low: 1, m: { 1: 5786, 12: 6681 } },
+};
+const monthOf = v => v === 'nen' ? 0 : Number(v.slice(1));
+
+/* 種類を変えたら、単価表に数字の無い月を押せなくする（選んでいた月が無ければ12月へ） */
+function syncMonths() {
+  const k = (document.querySelector('input[name="shurui"]:checked') || {}).value || 'kegani';
+  const c = P[k] || P.kegani;
+  let lost = false;
+  for (const el of document.querySelectorAll('input[name="tsuki"]')) {
+    const ok = el.value === 'nen' || own(c.m, monthOf(el.value));
+    el.disabled = !ok;
+    el.closest('label').classList.toggle('off', !ok);
+    if (!ok && el.checked) lost = true;
+  }
+  if (lost) document.querySelector('input[name="tsuki"][value="m12"]').checked = true;
+  const all = Object.keys(c.m).length === 12;
+  $('tsuki-help').textContent = all
+    ? `${LBL.shurui[k]}は、2025年の12か月すべての数字があります。`
+    : `${LBL.shurui[k]}は、動画の単価表に、12月・いちばん安かった${c.low}月・1年の平均の数字だけを載せています（ほかの月は押せません）。`;
+}
+
+function estimate(s) {
+  const c = P[s.shurui], mo = monthOf(s.tsuki);
+  return { c, mo, v: mo ? c.m[mo] : c.y2025 };
+}
+function readState() { syncMonths(); return readRadios(); }
+
+function renderMethod() {
+  const k = P.kegani;
+  $('method').innerHTML = `
+    <div><dt>どの数字か</dt><dd>東京都中央卸売市場が公表している「品目別・月別平均価格」（水産・2025年と2024年）の、1キロあたりの平均の値段です。豊洲・足立・大田の3つの市場の合計です。市場の統計では、取扱金額と平均単価に消費税が含まれているので、このページの金額はすべて<b>税込</b>です。</dd></div>
+    <div><dt>動画と同じ数字</dt><dd>鮮魚の毛ガニ（市場の分け方で「毛かに」）は、2025年12月が<b>1キロ${jp(k.m[12])}円</b>、2025年の1年の平均が${yen(k.y2025)}円、いちばん安かった4月が${yen(k.m[4])}円でした。2024年12月は${jp(k.d2024)}円です。</dd></div>
+    <div><dt>卸の値段です</dt><dd>市場で卸売業者が売った値段の平均です。お店や通販で私たちが買う値段には、送料・代引きの手数料・お店の利益などが乗ります。小売りの毛ガニの値段の、公的な統計は見つかりませんでした。</dd></div>
+    <div><dt>出さないもの</dt><dd>1杯の重さは統計に無いので「1杯いくら」は出しません。相談事例の約2万円・約5万円・1万円は、重さ・種類・送料が書かれていないので、この表とは比べません。</dd></div>
+    <div><dt>載せていない月</dt><dd>毛ガニ（鮮魚・冷凍のゆで）は12か月すべてを載せています。ずわいガニ・たらばガニは、動画の単価表に12月・いちばん安かった月・1年の平均だけを載せたので、ほかの月は選べません。</dd></div>`;
+}
+
+const CFG = {
+  page: 'kani',
+  radios: RADIOS,
+  toHash: radioHash,
+  chips: autoChips,
+  shareText() { const s = readState(); return `${LBL.shurui[s.shurui]}の${s.tsuki === 'nen' ? '2025年の1年の平均' : '2025年' + LBL.tsuki[s.tsuki]}、東京の市場の卸の平均は1キロ${jp(last.v)}円（税込）でした。お店の値段ではありません（見積書のお姉さんの計算ページ）`; },
+  kw: [],
+  kwLabel: {},
+};
+
+/* ── ここから下は、23〜の計算ページで同じ（表の書き出し・物差し・操作） ──
+   各回の上の部分で決めるもの：P（単価）・NUM（数の欄）・estimate(s)・readState()・UI（言葉）・renderMethod()・CFG
+   estimate(s) の返り値：
+     rows  … 小計の上に並べる行 { name, unitText, std, lo, hi, minus }（minus は引く行。金額は正で入れる）
+     off   … 0円の行 [名前, 説明]
+     after … 消費税のあとに足す行（消費税がかからないもの）
+     t     … { std, lo, hi } それぞれ { ex（税抜の小計）, tax, total }
+     tax   … 'add'＝税抜の行に消費税を足す／'in'＝行がすでに税込（消費税の行を出さない）／'none'＝消費税がかからない */
+const yen = n => Math.round(n).toLocaleString('ja-JP');
+// 1万7,600 のように「万」を入れて読む（台本の読み方とそろえる）。円は付けない
+const jp = n => { n = Math.round(n); const neg = n < 0; n = Math.abs(n); const m = Math.floor(n / 10000), r = n % 10000; const s = m ? `${m}万${r ? r.toLocaleString('ja-JP') : ''}` : r.toLocaleString('ja-JP'); return (neg ? '−' : '') + s; };
+const $ = id => document.getElementById(id);
+
+/* 数の欄を書き出す（はじめの数は value に入れて、reset で戻るようにする） */
+if (typeof NUM !== 'undefined') for (const [k, c] of Object.entries(NUM)) {
+  const box = $(`items-${k}`);
+  if (!box) continue;
+  box.innerHTML = `<div class="it on" data-it="${k}"><span class="nm"><b>${c.name}</b>${c.sub ? `<small>${c.sub}</small>` : ''}</span>`
+    + `<span class="stp"><button type="button" data-d="-${c.step}" aria-label="${c.name}を${c.step}${c.unit}減らす">−</button>`
+    + `<input type="number" id="n-${k}" inputmode="numeric" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.def}" aria-label="${c.name}（${c.unit}）">`
+    + `<button type="button" data-d="${c.step}" aria-label="${c.name}を${c.step}${c.unit}増やす">＋</button></span></div>`;
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button[data-d]');
+    if (!b) return;
+    const inp = b.parentNode.querySelector('input');
+    inp.value = String(Math.min(c.max, Math.max(c.min, (parseFloat(inp.value) || 0) + Number(b.dataset.d))));
+    render();
+  });
+}
+const numOf = k => { const c = NUM[k], v = parseFloat($(`n-${k}`).value); return Number.isFinite(v) ? Math.min(c.max, Math.max(c.min, v)) : c.def; };
+
+
+let last = null;
+/* このページだけの書き出し：選んだカニと月の、市場の卸の平均（1キロ・税込）と、月ごとの表 */
+function render() {
+  const s = readState();
+  const e = estimate(s);
+  last = e;
+  const { c, mo, v } = e;
+  const name = LBL.shurui[s.shurui];
+  const when = mo ? `2025年${mo}月` : '2025年の1年の平均';
+  $('t-lbl').textContent = `${name}・${when}：東京の市場の、卸の平均（税込・1キロあたり）`;
+  $('t-std').textContent = jp(v);
+  $('t-range').textContent = '';
+  const pv = (k, n) => `<div><span class="k">${k}</span><span class="v">${jp(n)}<small>円</small></span></div>`;
+  let pair;
+  if (!mo) pair = pv('2025年12月', c.m[12]) + pv('2024年の1年の平均', c.y2024);
+  else if (mo === 12) pair = pv('2025年の1年の平均', c.y2025) + pv('2024年12月', c.d2024);
+  else pair = pv('2025年の1年の平均', c.y2025) + pv('2025年12月', c.m[12]);
+  $('t-pair').innerHTML = pair;
+  $('t-ref').innerHTML = s.shurui === 'reikegani'
+    ? '冷凍のゆでた毛ガニは、12月（7,977円）と1年の平均（7,795円）が、ほとんど変わりません。12月に高くなるのは、鮮魚の毛ガニです。'
+    : 'お店や通販で買う値段ではありません。送料・代引きの手数料・お店の利益は入っていません。';
+  $('d-std').textContent = jp(v);
+  $('d-rng').textContent = '';
+  $('spec').innerHTML = `東京都中央卸売市場（豊洲・足立・大田の合計）／${name}（市場の分け方で「${c.ichiba}」）／1キロあたり・税込`;
+  const tr = (sel, k, n) => `<tr${sel ? ' class="sel"' : ''}><td class="item"><b>${k}</b>${sel ? '<small>いま選んでいる月</small>' : ''}</td><td class="amt">${yen(n)}</td></tr>`;
+  let html = Object.keys(c.m).map(Number).sort((a, b) => a - b)
+    .map(m => tr(m === mo, `2025年${m}月${m === c.low ? '（いちばん安い月）' : ''}`, c.m[m])).join('');
+  html += tr(!mo, '2025年の1年の平均', c.y2025);
+  html += tr(false, '2024年12月', c.d2024);
+  html += tr(false, '2024年の1年の平均', c.y2024);
+  $('rows').innerHTML = html;
+  afterRender(s);
+}
+
+/* ── 操作 ── */
+$('f').addEventListener('change', e => { if (e.target.name || e.target.id) render(); });
+$('f').addEventListener('input', e => { if (e.target.type === 'number') render(); });
+$('f').addEventListener('submit', e => e.preventDefault());
+$('btn-reset').addEventListener('click', () => { $('f').reset(); render(); });
+
+/* ── 23〜の共通の道具（問いの表 QS から、読む・送る・チップを作る） ── */
+const row = (name, unitText, std, lo = std, hi = std, minus = false) => ({ name, unitText, std, lo, hi, minus });
+// 行を足して、諸経費（keihi の率・円未満切り捨て）と消費税（tax の率・円未満切り捨て）を出す。after は消費税のあとに足す行
+function withTax(rows, o = {}) {
+  const keihi = o.keihi || 0, rate = o.tax === undefined ? 0.10 : o.tax, after = o.after || [];
+  const kr = keihi ? row('諸経費', `小計の${Math.round(keihi * 100)}%（円未満切り捨て）`, 0) : null;
+  const t = {};
+  for (const k of ['std', 'lo', 'hi']) {
+    const sub = rows.reduce((x, r) => x + (r.minus ? -r[k] : r[k]), 0);
+    const kh = Math.floor(sub * keihi);
+    if (kr) kr[k] = kh;
+    const ex = sub + kh, tx = Math.floor(ex * rate);
+    const af = after.reduce((x, r) => x + (r.minus ? -r[k] : r[k]), 0);
+    t[k] = { sub, ex, tax: tx, total: ex + tx + af };
+  }
+  return { rows: kr ? rows.concat([kr]) : rows, t, after, tax: o.taxMode || (rate ? 'add' : 'none') };
+}
+function readRadios() {
+  const s = {};
+  for (const q of QS) {
+    if (q.kind === 'number') { s[q.step] = numOf(q.step); continue; }
+    const el = document.querySelector(`input[name="${q.step}"]:checked`);
+    s[q.step] = el && Object.prototype.hasOwnProperty.call(q.opts, el.value) ? el.value : q.def;
+  }
+  return s;
+}
+function radioHash(s) { return QS.map(q => `${q.key}=${q.kind === 'number' ? s[q.step] : q.opts[s[q.step]][0]}`); }
+function numFromHash(sp) {
+  for (const q of QS) {
+    if (q.kind !== 'number') continue;
+    const v = sp.get(q.key), c = NUM[q.step];
+    if (v !== null && /^\d{1,6}(\.\d{1,2})?$/.test(v) && Number(v) >= c.min && Number(v) <= c.max) $(`n-${q.step}`).value = String(Number(v));
+  }
+}
+function autoChips(s) {
+  return QS.filter(q => !document.querySelector(`#f .q[data-step="${q.step}"]`).hidden)
+    .map(q => [q.step, q.kind === 'number' ? `${NUM[q.step].chip || NUM[q.step].name} ${NUM[q.step].fmt ? NUM[q.step].fmt(s[q.step]) : s[q.step] + NUM[q.step].unit}` : LBL[q.step][s[q.step]]]);
+}
+
+/* ============================================================
+   画面の動き（ここから下は計算に関わらない）
+   スマホ（760px未満）：1問ずつ出して、最後に「結果を見る」。<html> の .is-steps / .is-result で切り替える
+   条件を送る：ボタンを押したときだけ、URLの # の後ろに条件を書いたリンクを作る（入力中は location を書き換えない）
+   アクセス解析：入力した値（選んだ条件・金額など）は渡さない。どのページで・何をしたかだけ
+   ============================================================ */
+const H = document.documentElement;
+const MQ = window.matchMedia('(max-width: 759.98px)');
+const RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const T = (name, params) => {
+  const go = () => { try { if (typeof window.track === 'function') window.track(name, params); } catch (_) { /* 解析が動かなくても計算は止めない */ } };
+  if (typeof window.track === 'function') go(); else document.addEventListener('DOMContentLoaded', go, { once: true });
+};
+const steps = [...document.querySelectorAll('#f .q')];
+const liveSteps = () => steps.filter(el => !el.hidden);
+const isSteps = () => H.classList.contains('is-steps');
+const isResult = () => H.classList.contains('is-result');
+let curEl = steps[0], editing = false, advTimer = 0, ptrAt = 0, doneSent = false, cmpSent = false;
+
+function kw(name) {
+  for (const [re, id] of CFG.kw) {
+    if (re.test(name)) return `<a class="kw" href="../kotoba/#${id}" aria-label="${CFG.kwLabel[id]}の意味（言葉の辞典）">辞典</a>`;
+  }
+  return '';
+}
+
+function scrollToY(y, smooth) {
+  y = Math.max(0, y);
+  if (smooth && !RM.matches) { window.scrollTo({ top: y, behavior: 'smooth' }); return; }
+  const prev = H.style.scrollBehavior;
+  H.style.scrollBehavior = 'auto'; window.scrollTo(0, y); H.style.scrollBehavior = prev;
+}
+function moveTo(el, smooth = true) { scrollToY(el.getBoundingClientRect().top + window.scrollY - 72, smooth); }
+
+function paintStepbar() {
+  const live = liveSteps();
+  if (!live.includes(curEl)) curEl = live[0];
+  const i = live.indexOf(curEl), n = live.length, lastStep = i === n - 1;
+  $('step-count').innerHTML = `<b>${i + 1}</b> / ${n}`;
+  $('step-fill').style.width = `${((i + 1) / n) * 100}%`;
+  $('step-back').disabled = i === 0 && !editing;
+  const btn = $('step-next'), num = curEl.dataset.kind === 'number';
+  btn.textContent = editing ? '結果にもどる' : lastStep ? '結果を見る' : num ? '次へ' : 'このまま次へ';
+  btn.classList.toggle('is-quiet', !editing && !lastStep && !num);
+}
+
+function showStep(el, dir, focus) {
+  if (!el) return;
+  clearTimeout(advTimer);
+  const wasResult = isResult();
+  H.classList.remove('is-result');
+  for (const q of steps) q.classList.toggle('is-current', q === el);
+  el.classList.remove('in-fwd', 'in-back');
+  if (dir) { void el.offsetWidth; el.classList.add(dir > 0 ? 'in-fwd' : 'in-back'); }
+  curEl = el;
+  paintStepbar();
+  const bar = $('stepbar'), top = bar.getBoundingClientRect().top;
+  if (Math.abs(top - 72) > 6 && (dir || top < 0 || top > window.innerHeight * 0.5)) moveTo(bar, !!dir && !wasResult);
+  if (focus) {
+    const t = el.dataset.kind === 'number' ? el : (el.querySelector('input:checked') || el.querySelector('input'));
+    try { t.focus({ preventScroll: true }); } catch (_) { t.focus(); }
+  }
+}
+function nextStep() {
+  clearTimeout(advTimer);
+  const live = liveSteps(), i = live.indexOf(curEl);
+  if (editing || i >= live.length - 1) { showResult(true); return; }
+  showStep(live[i + 1], 1, true);
+}
+function prevStep() {
+  if (editing) { showResult(true); return; }
+  const live = liveSteps(), i = live.indexOf(curEl);
+  if (i > 0) showStep(live[i - 1], -1, true);
+}
+function markDone() {
+  if (doneSent) return;
+  doneSent = true;
+  T('calc_done', { page: CFG.page });
+}
+function showResult(user) {
+  clearTimeout(advTimer);
+  editing = false;
+  if (isSteps()) {
+    H.classList.add('is-result');
+    moveTo($('result'), false);
+  } else if (user) moveTo($('result'));
+  if (user) { try { $('h-result').focus({ preventScroll: true }); } catch (_) { /* 古いブラウザ */ } }
+  markDone();
+}
+
+/* 選んだ条件のチップ（押すと、その問いにもどる） */
+function paintChips(s) {
+  $('chips').innerHTML = CFG.chips(s).map(([k, label]) => `<button type="button" class="chip" data-go="${k}">${label}</button>`).join('');
+}
+function afterRender(s) {
+  paintChips(s);
+  const seen = new Set();
+  for (const a of document.querySelectorAll('#rows .kw')) { const h = a.getAttribute('href'); if (seen.has(h)) a.remove(); else seen.add(h); }
+  if (isSteps()) paintStepbar();
+}
+
+/* ── 1問ずつの操作 ── */
+$('f').addEventListener('pointerdown', () => { ptrAt = Date.now(); }, true);
+$('f').addEventListener('click', e => {
+  const r = e.target;
+  if (!isSteps() || !(r instanceof HTMLInputElement) || r.type !== 'radio') return;
+  if (r.hasAttribute('data-stay')) return;
+  const q = r.closest('.q');
+  if (q !== curEl || Date.now() - ptrAt > 1500) return;   // 矢印キーで選んだときは進めない
+  const live = liveSteps();
+  if (!editing && live.indexOf(q) === live.length - 1) return;   // 最後の問いは「結果を見る」を押してもらう
+  clearTimeout(advTimer);
+  advTimer = setTimeout(nextStep, 260);
+});
+$('f').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !isSteps() || e.isComposing) return;
+  const t = e.target;
+  if (!(t instanceof HTMLInputElement) || !t.closest('.q')) return;
+  e.preventDefault();
+  if (t.type === 'number') t.dispatchEvent(new Event('change', { bubbles: true }));
+  nextStep();
+});
+$('step-next').addEventListener('click', nextStep);
+$('step-back').addEventListener('click', prevStep);
+$('res-back').addEventListener('click', () => { const live = liveSteps(); showStep(live[live.length - 1], -1, true); });
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-go]');
+  if (!b) return;
+  const q = document.querySelector(`#f .q[data-step="${b.dataset.go}"]`);
+  if (!q || q.hidden) return;
+  if (isSteps()) { editing = true; showStep(q, 0, true); return; }
+  moveTo(q);
+  const t = q.querySelector('input:checked') || q.querySelector('input');
+  try { t.focus({ preventScroll: true }); } catch (_) { t.focus(); }
+});
+
+/* ── 下の帯 ── */
+$('dock-go').addEventListener('click', () => showResult(true));
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([en]) => $('dock').classList.toggle('away', en.isIntersecting && !isSteps()), { threshold: 0.08 }).observe($('result'));
+}
+
+/* 広い画面：最初に条件を動かしたら「結果を見た」とする */
+const onEdit = () => { if (!isSteps()) markDone(); };
+$('f').addEventListener('change', onEdit);
+if ($('methods')) $('methods').addEventListener('change', onEdit);
+
+/* ── 家族に送る ── */
+function shareURL() {
+  return location.href.replace(/[?#].*$/, '') + '#' + CFG.toHash(readState()).join('&');
+}
+function shareStatus(text, url) {
+  const st = $('sh-status');
+  st.textContent = text;
+  if (url) {
+    const a = document.createElement('a');
+    a.href = url; a.textContent = url; a.className = 'sh-url';
+    st.append(document.createElement('br'), a);
+  }
+}
+async function copyText(s) {
+  try { await navigator.clipboard.writeText(s); return true; } catch (_) { /* 下の方法で */ }
+  const ta = document.createElement('textarea');
+  ta.value = s; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+  ta.remove();
+  return ok;
+}
+$('sh-line').addEventListener('click', () => {
+  $('sh-line').href = 'https://line.me/R/share?text=' + encodeURIComponent(CFG.shareText() + '\n' + shareURL());
+  T('share', { page: CFG.page, method: 'line' });
+});
+$('sh-copy').addEventListener('click', async () => {
+  const url = shareURL();
+  const ok = await copyText(url);
+  if (ok) shareStatus('リンクをコピーしました。LINEやメールに貼りつけると、同じ条件の計算が開きます。');
+  else shareStatus('コピーできませんでした。下のリンクを長押しして、コピーしてください。', url);
+  T('share', { page: CFG.page, method: 'copy' });
+});
+if (typeof navigator.share === 'function') {
+  $('sh-native').hidden = false;
+  $('sh-native').addEventListener('click', async () => {
+    try {
+      await navigator.share({ title: document.title, text: CFG.shareText(), url: shareURL() });
+      T('share', { page: CFG.page, method: 'native' });
+    } catch (_) { /* 閉じただけ */ }
+  });
+}
+
+/* ── # の後ろの条件を読む（おかしな値は無視して、はじめの値のまま） ── */
+function applyHash() {
+  const raw = location.hash.slice(1);
+  if (!raw || raw.indexOf('=') < 0 || raw.length > 200) return false;
+  let sp;
+  try { sp = new URLSearchParams(raw); } catch (_) { return false; }
+  for (const [key, name, map] of CFG.radios) {
+    const v = sp.get(key);
+    if (v === null || !own(map, v)) continue;
+    const el = document.querySelector(`input[name="${name}"][value="${map[v]}"]`);
+    if (el) el.checked = true;
+  }
+  if (CFG.fromHashExtra) CFG.fromHashExtra(sp);
+  return true;
+}
+
+function setMode() {
+  H.classList.toggle('is-steps', MQ.matches);
+  if (!MQ.matches) H.classList.remove('is-result');
+  else { if (!curEl || curEl.hidden) curEl = liveSteps()[0]; for (const q of steps) q.classList.toggle('is-current', q === curEl); paintStepbar(); }
+}
+if (MQ.addEventListener) MQ.addEventListener('change', setMode); else if (MQ.addListener) MQ.addListener(setMode);
+
+/* ── はじめに ── */
+const fromHash = applyHash();
+renderMethod();
+render();
+$('share').hidden = false;
+if (fromHash) $('from-link').hidden = false;
+if (MQ.matches) $('doc').open = false;
+setMode();
+if (fromHash) { if (isSteps()) H.classList.add('is-result'); markDone(); }
+else H.classList.remove('is-result');
+</script>
+</body>
+</html>
