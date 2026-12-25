@@ -80,7 +80,7 @@ def arrange(html, videos, now):
     m = re.search(r'(<ul class="vids" id="vids-new">\n)(.*?)(      </ul>\n      <details class="fold" id="vids-more">\n.*?<ul class="vids vids--all">\n)(.*?)(        </ul>\n      </details>)', html, re.S)
     if not m:
         sys.exit('index.html に vids-new / vids-more が無い')
-    cards = re.findall(r'<li[^>]*><a class="vid" href="douga/(\d{2})/">.*?</li>', m.group(2) + m.group(4))
+    cards = re.findall(r'<li[^>]*><a class="vid" href="douga/(\d{2,3})/">.*?</li>', m.group(2) + m.group(4))
     body = {nn: re.search(rf'<li[^>]*>(<a class="vid" href="douga/{nn}/">.*?</li>)', m.group(2) + m.group(4)).group(1) for nn in cards}
     at = lambda nn: datetime.datetime.fromisoformat(videos[nn]['at'])
     pub = sorted((nn for nn in cards if nn in videos and at(nn) <= now), key=at, reverse=True)
@@ -98,7 +98,7 @@ def cats(html):
     # 「計算する」の分類ごとに、使える（hidden でない）計算の件数と名前を書き込む
     def one(m):
         block = m.group(0)
-        names = re.findall(r'<li data-gate="\d{2}"><a class="calc"[^>]*>.*?<span class="calc__name">([^<]*)</span>', block)
+        names = re.findall(r'<li data-gate="\d{2,3}"><a class="calc"[^>]*>.*?<span class="calc__name">([^<]*)</span>', block)
         block = re.sub(r'<span class="cat__ex">[^<]*</span>', f'<span class="cat__ex">{"／".join(names)}</span>', block, count=1)
         block = re.sub(r'<span class="cat__n">.*?</span></summary>', f'<span class="cat__n"><b>{len(names)}</b>件</span></summary>', block, count=1)
         return block

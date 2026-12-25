@@ -32,7 +32,7 @@
   // 見ている人に出す番号は上げた順（01〜06 のあと、_SNS投稿/投稿の順番.json の順に 第7回・第8回…。2026-10-14 丸藤さん・2026-10-16 23〜33 を足して並べ直し）
   // URL やファイルは作った番号のまま。順番が変わったら、ここと publish_videos.py の NO と各ページの番号・並びを直す
   const NO = { '07': 10, '08': 11, '09': 12, '10': 7, '11': 8, '12': 9, '13': 26, '14': 13, '15': 40, '16': 22, '17': 25, '18': 14, '19': 19, '20': 15, '21': 24, '22': 43, '23': 16, '24': 17, '25': 18, '26': 20, '27': 21, '28': 23, '29': 27, '30': 28, '31': 29, '32': 41, '33': 42, '34': 30, '35': 31, '36': 36, '37': 32, '38': 35, '39': 37, '40': 39, '41': 34, '42': 33, '43': 38, '44': 44, '45': 45, '46': 46, '47': 47, '48': 48, '49': 49, '50': 50, '51': 51, '52': 52, '53': 53, '54': 54, '55': 55, '56': 56, '57': 57, '58': 58, '61': 59, '59': 60, '60': 61, '63': 62, '62': 63, '64': 64, '65': 65, '66': 66, '67': 67, '68': 68 };
-  const here = (location.pathname.match(/\/douga\/(\d{2})\/$/) || [])[1];
+  const here = (location.pathname.match(/\/douga\/(\d{2,3})\/$/) || [])[1];
   fetch(new URL('videos.json', src), { cache: 'no-cache' }).then(r => r.json()).then(videos => {
     const now = Date.now();
     Object.entries(videos).forEach(([nn, v]) => {
@@ -71,7 +71,7 @@
     const top = document.getElementById('vids-new'), fold = document.getElementById('vids-more');
     const more = fold && fold.querySelector('.vids--all');
     if (top && more) {
-      const at = li => { const v = videos[(li.querySelector('a.vid').getAttribute('href').match(/douga\/(\d{2})\//) || [])[1]]; return v ? Date.parse(v.at) : NaN; };
+      const at = li => { const v = videos[(li.querySelector('a.vid').getAttribute('href').match(/douga\/(\d{2,3})\//) || [])[1]]; return v ? Date.parse(v.at) : NaN; };
       const cards = [...top.children, ...more.children];
       const pub = cards.filter(li => at(li) <= now).sort((a, b) => at(b) - at(a));
       pub.forEach((li, i) => { li.hidden = false; (i < NEW ? top : more).appendChild(li); });
